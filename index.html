@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CONSTRUCTOJJ  · Ferreterías ConstructoJJ</title>
+<meta name="description" content="Calidad que perdura, principios que no cambian.">
+<meta property="og:title" content="CONSTRUCTOJJ  · Ferreterías ConstructoJJ">
+<meta property="og:description" content="Calidad que perdura, principios que no cambian.">
+<meta property="og:image" content="img/og-image.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2b2b2b">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fondo-oscuro:#2b2b2b;
+  --fondo-claro:#f5f5f5;
+  --tarjeta:#ffffff;
+  --acento:#d40000;
+  --acento-suave:#fbe9e9;
+  --texto:#1a1a1a;
+  --texto-suave:#5a5a5a;
+  --linea:#e4e4e4;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--texto);
+  background:linear-gradient(var(--fondo-oscuro) 0 150px,var(--fondo-claro) 150px);
+  min-height:100%;
+  padding:env(safe-area-inset-top) clamp(12px,4vw,24px) calc(32px + env(safe-area-inset-bottom));
+}
+header{height:0}
+.tarjeta{
+  position:relative;max-width:510px;margin:40px auto 0;background:var(--tarjeta);
+  border-radius:20px;border-top:6px solid var(--acento);padding:clamp(20px,5vw,32px) clamp(16px,5vw,32px) 12px;text-align:center;
+  box-shadow:0 18px 50px rgba(0,0,0,.14);
+}
+.logo{display:block;width:100%;max-width:340px;height:auto;margin:0 auto 18px}
+h1{font-size:clamp(1.35rem,6vw,1.9rem);font-weight:700;overflow-wrap:anywhere}
+.cargo{color:var(--texto-suave);font-size:clamp(.95rem,3.8vw,1.1rem);margin-top:6px}
+.empresa{color:var(--texto-suave);font-size:.88rem;margin-top:4px}
+.acciones{display:flex;justify-content:center;flex-wrap:wrap;gap:clamp(14px,5vw,28px);margin:26px 0 22px}
+.accion{display:flex;flex-direction:column;align-items:center;gap:8px;
+  text-decoration:none;color:var(--texto);font-size:.8rem;font-weight:600;min-height:44px}
+.accion span.icono{width:clamp(58px,17vw,76px);height:clamp(58px,17vw,76px);border-radius:20px;background:var(--acento-suave);
+  display:grid;place-items:center;color:var(--acento);transition:transform .15s}
+.accion.principal span.icono{background:var(--acento);color:#fff}
+.accion:active span.icono{transform:scale(.94)}
+.accion svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn{
+  display:block;width:100%;padding:16px;border-radius:999px;border:1px solid var(--linea);
+  background:#fff;font:inherit;font-weight:600;font-size:1.05rem;color:var(--texto);cursor:pointer;
+  text-decoration:none;margin-bottom:10px;
+}
+.datos{margin-top:14px;text-align:left}
+.dato{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;padding:clamp(14px,4vw,18px) 0;font-size:clamp(.9rem,3.6vw,1rem);border-top:1px solid var(--linea)}
+.dato dt{color:var(--texto-suave)}
+.dato dd{font-weight:600;text-align:right;overflow-wrap:anywhere}
+.dato a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acento);outline-offset:3px;border-radius:12px}
+#aviso{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--fondo-oscuro);
+  color:#fff;padding:12px 20px;border-radius:999px;font-size:.9rem;opacity:0;pointer-events:none;
+  transition:opacity .2s,transform .2s}
+#aviso.visible{opacity:1;transform:translate(-50%,0)}
+@media (max-width:340px){.dato{flex-direction:column;align-items:flex-start}.dato dd{text-align:left}}
+@media (min-width:900px){body{padding-top:24px}.tarjeta{margin-top:56px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header aria-hidden="true"></header>
+
+<main class="tarjeta">
+  <img class="logo" src="img/logo.png" alt="Ferreterías ConstructoJJ" width="340">
+
+  <h1 id="nombre"></h1>
+  <p class="cargo" id="cargo"></p>
+  <p class="empresa" id="empresa"></p>
+
+  <nav class="acciones" aria-label="Formas de contacto">
+    <a class="accion principal" id="b-wa" target="_blank" rel="noopener">
+      <span class="icono"><svg viewBox="0 0 24 24"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .6c-1-.5-1.7-1.2-2.2-2.2l.6-1-1-2z"/></svg></span>WhatsApp</a>
+    <a class="accion" id="b-tel">
+      <span class="icono"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>Llamar</a>
+    <a class="accion" id="b-mail">
+      <span class="icono"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>Correo</a>
+  </nav>
+
+  <button class="btn" id="b-compartir" type="button">Compartir tarjeta</button>
+
+  <dl class="datos">
+    <div class="dato"><dt>WhatsApp</dt><dd><a id="d-wa"></a></dd></div>
+    <div class="dato"><dt>Correo</dt><dd><a id="d-mail"></a></dd></div>
+  </dl>
+
+</main>
+
+<div id="aviso" role="status" aria-live="polite"></div>
+
+<script>
+// ✏️ TODO: edita SOLO este objeto para cambiar los datos de la tarjeta
+const PERFIL = {
+  nombre: "ASESOR DE VENTAS",
+  cargo: "------------------",
+  empresa: "Ferreterías ConstructoJJ · Guatemala",
+  telefono: "+502 3062 5889",
+  whatsappMensaje: "Hola,  me gustaría realizar una cotizacion.",
+  correo: "CONSTRUCTOJJ@GMAIL.COM"
+};
+
+const $ = id => document.getElementById(id);
+const soloDigitos = PERFIL.telefono.replace(/\D/g, "");
+
+$("nombre").textContent = PERFIL.nombre;
+$("cargo").textContent = PERFIL.cargo;
+$("empresa").textContent = PERFIL.empresa;
+
+const wa = `https://wa.me/${soloDigitos}?text=${encodeURIComponent(PERFIL.whatsappMensaje)}`;
+$("b-wa").href = wa;
+$("b-tel").href = `tel:+${soloDigitos}`;
+$("b-mail").href = `mailto:${PERFIL.correo}`;
+
+$("d-wa").textContent = PERFIL.telefono;  $("d-wa").href = wa;
+$("d-mail").textContent = PERFIL.correo;  $("d-mail").href = `mailto:${PERFIL.correo}`;
+
+function avisar(texto){
+  const el = $("aviso");
+  el.textContent = texto;
+  el.classList.add("visible");
+  setTimeout(() => el.classList.remove("visible"), 2200);
+}
+
+$("b-compartir").addEventListener("click", async () => {
+  const datos = { title: `${PERFIL.nombre} · ConstructoJJ`, text: PERFIL.cargo, url: location.href };
+  try {
+    if (navigator.share) { await navigator.share(datos); return; }
+    await navigator.clipboard.writeText(location.href);
+    avisar("Enlace copiado");
+  } catch (e) {
+    if (e.name !== "AbortError") avisar("No se pudo compartir");
+  }
+});
+</script>
+</body>
+</html>

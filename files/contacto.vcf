@@ -1,0 +1,10 @@
+BEGIN:VCARD
+VERSION:3.0
+FN:Nombre Apellido
+N:Apellido;Nombre;;;
+ORG:Ferreterías ConstructoJJ
+TITLE:Cargo
+TEL;TYPE=CELL:+50200000000
+EMAIL:correo@empresa.com
+URL:https://sitio-de-la-empresa.com
+END:VCARD
